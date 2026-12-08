@@ -68,3 +68,12 @@ SELECT * FROM public.amazon_employees AS e
 WHERE e.role_id = current_setting('custom.role_id')::Integer
     AND e.id = current_setting('custom.emp_id')::Integer;
 ```
+
+```PostgreSQL
+-- To list the schema and the table present in the Database.
+
+SELECT table_schema, table_name 
+FROM information_schema.tables 
+WHERE table_type = 'BASE TABLE' 
+  AND table_schema NOT IN ('pg_catalog', 'information_schema');
+```
