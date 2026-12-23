@@ -77,3 +77,57 @@ FROM information_schema.tables
 WHERE table_type = 'BASE TABLE' 
   AND table_schema NOT IN ('pg_catalog', 'information_schema');
 ```
+
+### Transferring the records from `Dev_DB` to `QA_DB` without recreating the tables
+
+**Approach 1: Export and Import selected table data**
+
+**Step 1: Connect to both databases**
+Open pgAdmin 4 and expand your PostgreSQL server.
+
+You should see:
+- PINLocal – Source database (contains tables and records).
+- PINQA – Destination database (contains tables but no records).
+
+**Step 2: Export data from PINLocal**
+1. Expand PINLocal.
+2. Navigate to Schemas → public → Tables.
+3. Right-click the table whose records you want to transfer.
+4. Select Import/Export Data.
+In the Import/Export dialog, configure:
+
+| Setting |	Value |
+| :---: | :---: |
+| Import/Export | Export |
+| Filename	| C:\Backup\table_name.csv |
+| Format	| csv |
+| Encoding	| UTF8 |
+| Header	| Yes |
+| Delimiter	| , |
+
+6. Go to the Columns tab and select the columns you want.
+7. Click OK.
+
+**Step 3: Import data into PINQA**
+1. Expand PINQA.
+2. Navigate to Schemas → public → Tables.
+3. Right-click the corresponding table.
+4. Select Import/Export Data.
+5. Configure:
+
+| Setting |	Value |
+| :---: | :---: |
+| Import/Export	| Import |
+| Filename	| C:\Backup\table_name.csv |
+| Format	| csv |
+| Encoding	| UTF8 |
+| Header	| Yes |
+| Delimiter	| , |
+
+6. Verify the column mapping.
+7. Click OK.
+
+> The records should now be available in the corresponding PINQA table.
+
+> Repeat these steps for the other tables.
+
